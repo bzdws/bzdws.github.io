@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="「沿途」记录散步时的见闻、照片和日常手记。\n">
+<title>关于</title>
+
+
+<link rel="canonical" href="https://bzdws.github.io/about/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0b0c">
+<script>
+(() => {
+  const root = document.documentElement
+  const key = 'yantu.scheme'
+  function apply(scheme) {
+    root.dataset.scheme = scheme
+    document.querySelector('meta[name="theme-color"]').content = scheme === 'dark' ? '#0b0b0c' : '#f6f6f7'
+    document.querySelectorAll('[data-theme-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === scheme)))
+    window.dispatchEvent(new CustomEvent('onColorSchemeChange', {detail:scheme}))
+  }
+  function restore() {
+    try { apply(localStorage.getItem(key) === 'light' ? 'light' : 'dark') }
+    catch { apply('dark') }
+  }
+  restore()
+  document.addEventListener('DOMContentLoaded', () => apply(root.dataset.scheme))
+  document.addEventListener('click', e => {
+    const button = e.target.closest('[data-theme-choice]')
+    if (!button) return
+    const scheme = button.dataset.themeChoice
+    apply(scheme)
+    try { localStorage.setItem(key, scheme) } catch {}
+  })
+  window.addEventListener('storage', e => {if (e.key === key || e.key === null) restore()})
+  window.addEventListener('pageshow', e => {if (e.persisted) restore()})
+})()
+</script>
+
+
+<link rel="stylesheet" href="../scss/style.min.20efb9cb9e7f0bd85559222d75b8bac502400e075bd89971a4b51c59085d7f45.css">
+<meta property='og:title' content="关于">
+<meta property='og:description' content="「沿途」记录散步时的见闻、照片和日常手记。\n">
+<meta property='og:url' content='https://bzdws.github.io/about/'>
+<meta property='og:site_name' content='沿途'>
+<meta property='og:type' content='article'><meta property='article:section' content='Page' />
+<meta name="twitter:title" content="关于">
+<meta name="twitter:description" content="「沿途」记录散步时的见闻、照片和日常手记。\n">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' https://api.i-meto.com https://music.163.com https://*.music.126.net; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.i-meto.com https://*.music.126.net; connect-src 'self' blob: https://api.github.com https://api.i-meto.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+<link rel="stylesheet" href="../photoswipe.css">
+
+    </head>
+    <body class="
+    article-page
+    ">
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="../">
+                    <img src="../img/avatar.png" 
+                        width="150"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="../">沿途</a></h1>
+            <h2 class="site-description">散步、摄影与日常手记</h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='../' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>首页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='../moments/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                
+                <span>说说</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='../private/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-lock" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg>
+
+                
+                <span>私密日记</span>
+            </a>
+        </li>
+        
+        
+        <li  class='current'>
+            <a href='../about/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='../archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='../search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+            </ol>
+        </li>
+    </ol>
+    <div class="palette" role="group" aria-label="外观">
+        <button type="button" data-theme-choice="light" aria-label="浅色模式">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+        <button type="button" data-theme-choice="dark" aria-label="深色模式">
+            <svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+        </button>
+    </div>
+</aside>
+
+    
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="../about/">关于</a>
+        </h2>
+    
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 1 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+
+    <section class="article-content">
+    
+    
+    <p>「沿途」记录散步时的见闻、照片和日常手记。</p>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2026 沿途
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.4">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    <script type="module" src="../gallery-view.js" data-gallery="/ts/gallery.js"></script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="../ts/main.efd139e6642326cab7710ae0ccc3a20058aa09fe2f27b6b3eb4b8677891123d7.js" defer></script><script type="text/javascript" src="../ts/custom.08532145ee12eacee7c5d04fa94020cb72d73a83fdf3d1c1081940286020ca15.js" defer></script>
+<link rel="stylesheet" href="../APlayer.min.css">
+<meting-js server="netease" type="playlist" id="13048351533"
+    api="/audio/netease.json"
+    fixed="true" autoplay="false" preload="none" list-folded="true">
+</meting-js>
+<script defer src="../APlayer.min.js"></script>
+<script defer src="../Meting.min.js"></script>
+<script defer src="../navigate.js"></script>
+<script defer src="../read.js"></script>
+<script defer src="../inline-music.js"></script>
+
+
+    </body>
+</html>

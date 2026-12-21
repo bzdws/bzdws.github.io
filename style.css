@@ -1,0 +1,6 @@
+.diary{padding:var(--card-padding);background:var(--card-background);color:var(--card-text-color-main);border-radius:var(--card-border-radius);box-shadow:var(--shadow-l1)}
+.diary h1,.diary h2{margin:0 0 18px;font-size:2rem}.diary form:not([hidden]){display:flex;gap:10px}
+.diary input,.diary button{padding:12px 16px;border:1px solid #84958b55;border-radius:8px;font-size:15px}
+.diary input{min-width:0;flex:1;background:transparent;color:inherit}.diary button{cursor:pointer;background:#355965;color:white}
+.diary span{color:#b75a40;line-height:2}#notes{white-space:pre-wrap;line-height:1.8}#notes img{max-width:100%;max-height:62vh;border-radius:10px;display:block;margin:12px auto}
+.diary{width:100%;max-width:780px;align-self:center}.diary h1{font-size:2.4rem}.diary button{background:var(--accent-color);color:var(--accent-color-text)}#notes small{display:block;margin:24px 0 6px;color:var(--card-text-color-secondary)}#notes{overflow-wrap:anywhere}
