@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN" dir="ltr">
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="test">
-<title>测试</title>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="11">
+<title>投资产品</title>
 
 
 <link rel="canonical" href="https://bzdws.github.io/post/2026-12-22/">
@@ -11,7 +11,14 @@
 <script>
 (() => {
   const root = document.documentElement
-  const key = 'yantu.scheme'
+  const key = 'yantu.scheme.override'
+  let timer, temporary
+  function schedule(now) {
+    const hour = now.getHours()
+    const next = new Date(now)
+    next.setHours(hour < 8 ? 8 : hour < 17 ? 17 : 32, 0, 0, 0)
+    return {scheme:hour >= 8 && hour < 17 ? 'light' : 'dark', until:next.getTime()}
+  }
   function apply(scheme) {
     root.dataset.scheme = scheme
     document.querySelector('meta[name="theme-color"]').content = scheme === 'dark' ? '#0b0b0c' : '#f6f6f7'
@@ -19,32 +26,40 @@
     window.dispatchEvent(new CustomEvent('onColorSchemeChange', {detail:scheme}))
   }
   function restore() {
-    try { apply(localStorage.getItem(key) === 'light' ? 'light' : 'dark') }
-    catch { apply('dark') }
+    const now = new Date()
+    const plan = schedule(now)
+    let choice = temporary
+    try { choice = JSON.parse(localStorage.getItem(key)) } catch {}
+    const valid = choice?.until === plan.until && ['light','dark'].includes(choice.scheme)
+    apply(valid ? choice.scheme : plan.scheme)
+    clearTimeout(timer)
+    timer = setTimeout(restore, Math.max(1, plan.until - now.getTime()))
   }
   restore()
-  document.addEventListener('DOMContentLoaded', () => apply(root.dataset.scheme))
+  document.addEventListener('DOMContentLoaded', restore)
   document.addEventListener('click', e => {
     const button = e.target.closest('[data-theme-choice]')
     if (!button) return
-    const scheme = button.dataset.themeChoice
-    apply(scheme)
-    try { localStorage.setItem(key, scheme) } catch {}
+    temporary = {scheme:button.dataset.themeChoice, until:schedule(new Date()).until}
+    try { localStorage.setItem(key, JSON.stringify(temporary)) } catch {}
+    restore()
   })
   window.addEventListener('storage', e => {if (e.key === key || e.key === null) restore()})
-  window.addEventListener('pageshow', e => {if (e.persisted) restore()})
+  window.addEventListener('pageshow', restore)
+  window.addEventListener('focus', restore)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) restore() })
 })()
 </script>
 
 
 <link rel="stylesheet" href="../../scss/style.min.20efb9cb9e7f0bd85559222d75b8bac502400e075bd89971a4b51c59085d7f45.css">
-<meta property='og:title' content="测试">
-<meta property='og:description' content="test">
+<meta property='og:title' content="投资产品">
+<meta property='og:description' content="11">
 <meta property='og:url' content='https://bzdws.github.io/post/2026-12-22/'>
 <meta property='og:site_name' content='沿途'>
 <meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='日记' /><meta property='article:published_time' content='2026-12-22T00:00:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-22T00:00:00&#43;08:00'/>
-<meta name="twitter:title" content="测试">
-<meta name="twitter:description" content="test">
+<meta name="twitter:title" content="投资产品">
+<meta name="twitter:description" content="11">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' https://api.i-meto.com https://music.163.com https://*.music.126.net; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.i-meto.com https://*.music.126.net; connect-src 'self' blob: https://api.github.com https://api.i-meto.com; base-uri 'none'; form-action 'self'; object-src 'none'">
 <link rel="stylesheet" href="../../photoswipe.css">
@@ -217,12 +232,12 @@
 
     <div class="article-title-wrapper">
         <h2 class="article-title">
-            <a href="../../post/2026-12-22/">测试</a>
+            <a href="../../post/2026-12-22/">投资产品</a>
         </h2>
     
         
         <h3 class="article-subtitle">
-            test
+            11
         </h3>
         
     </div>
@@ -280,7 +295,7 @@
     <section class="article-content">
     
     
-    <p>test</p>
+    <p>11</p>
 
 </section>
 
@@ -304,10 +319,30 @@
 
     
 
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="../../post/2026-12-22-16ffde1bcd65/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">测试</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
      
     
         
-<section class="discussion" aria-labelledby="comment-heading" data-thread="16ffde1bcd6552eae20c" data-post="测试">
+<section class="discussion" aria-labelledby="comment-heading" data-thread="f62c00af913cc54e18b2" data-post="投资产品">
   <header><h2 id="comment-heading">评论</h2>
     <a class="reply" href="https://github.com/bzdws/bzdws.github.io/issues" target="_blank" rel="noopener noreferrer">去 GitHub 留言 ↗</a>
   </header>
